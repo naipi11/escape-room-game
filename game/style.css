@@ -1,0 +1,42 @@
+/* 24 Rooms, 96 Locks, 1 Life Out — the canvas is the whole game.
+   It letterboxes to 16:9 on any window; all drawing happens in render.js. */
+
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+html,
+body {
+  height: 100%;
+  background: #0b0806;
+  overflow: hidden;
+}
+
+body {
+  display: grid;
+  place-items: center;
+  font-family: Georgia, 'Times New Roman', serif;
+}
+
+#game {
+  width: min(100vw, calc(100vh * 16 / 9));
+  height: min(100vh, calc(100vw * 9 / 16));
+  display: block;
+  background: #17110a;
+  box-shadow: 0 0 90px rgba(255, 180, 84, 0.14);
+  touch-action: manipulation;
+  user-select: none;
+  -webkit-user-select: none;
+}
+
+/* Screen-reader status line; the canvas carries the visuals. */
+#status {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip: rect(0 0 0 0);
+  white-space: nowrap;
+}
